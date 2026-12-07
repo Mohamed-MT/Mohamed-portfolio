@@ -30,6 +30,12 @@ body{
   line-height:1.7;
 }
 
+/* PREVENT SCROLLING DURING INITIALIZATION */
+body.initializing{
+  overflow:hidden;
+  height:100vh;
+}
+
 body::before{
   content:"";
   position:fixed;
@@ -511,7 +517,7 @@ footer a:hover{ color:var(--accent2); }
 </style>
 </head>
 
-<body>
+<body class="initializing">
 
 <!-- INTRO TERMINAL -->
 <div id="intro">
@@ -1002,6 +1008,11 @@ function runLockSequence(){
     setTimeout(()=>{
       lockScreen.style.display = 'none';
       document.getElementById('portfolio-content').classList.add('revealed');
+
+      // Restore scrolling and start at the top
+      document.body.classList.remove('initializing');
+      window.scrollTo(0, 0);
+
       initScrollReveal();
     }, 1000);
   }, 3900);
@@ -1080,6 +1091,10 @@ window.addEventListener('DOMContentLoaded', () => {
 
     // Show the portfolio immediately
     document.getElementById('portfolio-content').classList.add('revealed');
+
+    // Restore scrolling and start at the top
+    document.body.classList.remove('initializing');
+    window.scrollTo(0, 0);
 
     // Initialize scroll reveal animations
     initScrollReveal();
