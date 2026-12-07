@@ -592,7 +592,6 @@ footer a:hover{ color:var(--accent2); }
         <a href="https://www.linkedin.com/in/mohamed-taha-099938353" target="_blank">LinkedIn</a>
         <a href="https://github.com/Mohamed-MT" target="_blank">GitHub</a>
         <a href="recommendations.html">Recommendation Letters</a>
-
       </div>
     </div>
   </section>
@@ -735,7 +734,6 @@ footer a:hover{ color:var(--accent2); }
           <a class="project-link" href="https://github.com/Mohamed-MT/UAS-PenTesting.git" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a>
         </div>
       </div>
-        
 
       <div class="card">
         <h3>Keyspace</h3>
@@ -818,31 +816,31 @@ footer a:hover{ color:var(--accent2); }
       <!-- END SHADOWGUIDE -->
 
       <!-- AI IN CYBERSECURITY -->
-<div class="card">
-  <h3>AI/ML in Cybersecurity</h3>
-  <p>
-    A collection of hands-on projects applying machine learning and data analysis
-    to cybersecurity problems. Includes network traffic analysis, IoT traffic
-    classification, PCAP processing, and malware detection using Python and
-    scikit-learn. Explores supervised learning, clustering, feature engineering,
-    and model evaluation, with a focus on understanding detection results,
-    false positives, and false negatives.
-  </p>
-  <div class="tags">
-    <span class="tag">Python</span>
-    <span class="tag">Machine Learning</span>
-    <span class="tag">Network Analysis</span>
-    <span class="tag">Malware Classification</span>
-    <span class="tag">Scapy</span>
-    <span class="tag">scikit-learn</span>
-    <span class="tag">Pandas</span>
-    <span class="tag">Jupyter</span>
-  </div>
-  <div class="project-links">
-    <a class="project-link" href="https://github.com/Mohamed-MT/AI-Cybersecurity-ML" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a>
-  </div>
-</div>
-<!-- END AI IN CYBERSECURITY -->
+      <div class="card">
+        <h3>AI/ML in Cybersecurity</h3>
+        <p>
+          A collection of hands-on projects applying machine learning and data analysis
+          to cybersecurity problems. Includes network traffic analysis, IoT traffic
+          classification, PCAP processing, and malware detection using Python and
+          scikit-learn. Explores supervised learning, clustering, feature engineering,
+          and model evaluation, with a focus on understanding detection results,
+          false positives, and false negatives.
+        </p>
+        <div class="tags">
+          <span class="tag">Python</span>
+          <span class="tag">Machine Learning</span>
+          <span class="tag">Network Analysis</span>
+          <span class="tag">Malware Classification</span>
+          <span class="tag">Scapy</span>
+          <span class="tag">scikit-learn</span>
+          <span class="tag">Pandas</span>
+          <span class="tag">Jupyter</span>
+        </div>
+        <div class="project-links">
+          <a class="project-link" href="https://github.com/Mohamed-MT/AI-Cybersecurity-ML" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a>
+        </div>
+      </div>
+      <!-- END AI IN CYBERSECURITY -->
 
     </div>
   </section>
@@ -1011,6 +1009,9 @@ function runLockSequence(){
 
 /* INTRO BUTTON */
 function startPortfolio(){
+  // Mark this tab session as initialized
+  sessionStorage.setItem('portfolioSessionInitialized', 'true');
+
   terminal = document.getElementById('terminal');
   cursor = terminal.querySelector('.cursor');
 
@@ -1066,6 +1067,24 @@ function initScrollReveal(){
     exitObserver.observe(s);
   });
 }
+
+/* SESSION INITIALIZATION CHECK */
+window.addEventListener('DOMContentLoaded', () => {
+  if(sessionStorage.getItem('portfolioSessionInitialized') === 'true'){
+
+    // Skip the intro screen
+    document.getElementById('intro').style.display = 'none';
+
+    // Skip the lock animation
+    document.getElementById('lock-screen').style.display = 'none';
+
+    // Show the portfolio immediately
+    document.getElementById('portfolio-content').classList.add('revealed');
+
+    // Initialize scroll reveal animations
+    initScrollReveal();
+  }
+});
 
 /* CURSOR GLOW */
 const glow = document.createElement('div');
